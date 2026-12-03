@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f97316">
+  <meta name="description" content="Central de Ofertas IA - organize, aprove e programe ofertas de afiliados.">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <title>Central de Ofertas IA</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">🛍️</div>
+        <div><strong>Central de<br>Ofertas IA</strong><small>PAINEL DO AFILIADO</small></div>
+      </div>
+      <nav>
+        <button class="nav-item active" data-page="dashboard"><span>▦</span> Visão geral</button>
+        <button class="nav-item" data-page="offers"><span>✦</span> Minhas ofertas</button>
+        <button class="nav-item" data-page="approval"><span>✓</span> Aprovar anúncios <b id="pendingNav">0</b></button>
+        <button class="nav-item" data-page="schedule"><span>◷</span> Programação</button>
+        <button class="nav-item" data-page="results"><span>↗</span> Resultados</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><strong>Seu objetivo diário</strong><div class="goal-line"><span id="goalSidebar">0 de 20 ofertas</span><span>🎯</span></div><div class="progress"><i id="goalProgress"></i></div><small>As publicações dependem de aprovação.</small></div>
+        <div class="profile"><div class="avatar">A</div><div><strong>Administrador</strong><small>Conta local de demonstração</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+        <div><span class="eyebrow">QUINTA-FEIRA, 26 DE NOVEMBRO</span><h1 id="pageTitle">Visão geral</h1></div>
+        <div class="top-actions"><span class="status-dot">● Sistema demonstrativo</span><button class="primary-btn" id="addTop">＋ Adicionar oferta</button></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome">
+          <div><span class="welcome-tag">SEU PAINEL DE OFERTAS</span><h2>Boas-vindas à sua central! 👋</h2><p>Organize oportunidades, aprove anúncios e acompanhe sua rotina de divulgação.</p></div>
+          <div class="welcome-art">🏷️</div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon orange">✦</div><span>Ofertas cadastradas</span><strong id="statTotal">0</strong><small>Produtos na sua central</small></article>
+          <article class="stat-card"><div class="stat-icon yellow">◷</div><span>Aguardando aprovação</span><strong id="statPending">0</strong><small>Precisam da sua análise</small></article>
+          <article class="stat-card"><div class="stat-icon green">✓</div><span>Aprovadas</span><strong id="statApproved">0</strong><small>Prontas para programação</small></article>
+          <article class="stat-card"><div class="stat-icon blue">▤</div><span>Meta diária</span><strong>20</strong><small>Ofertas como objetivo inicial</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel goal-panel">
+            <div class="panel-heading"><div><h3>Meta de publicações</h3><p>Seu progresso de hoje</p></div><span class="pill orange-pill">Meta: 20/dia</span></div>
+            <div class="goal-number"><strong id="goalCount">0</strong><span>/ 20 ofertas aprovadas</span></div>
+            <div class="progress large"><i id="goalProgressMain"></i></div>
+            <div class="goal-foot"><span>Continue cadastrando e aprovando boas oportunidades.</span><b id="goalPercent">0%</b></div>
+          </article>
+          <article class="panel quick-panel">
+            <div class="panel-heading"><div><h3>Acesso rápido</h3><p>O que deseja fazer?</p></div></div>
+            <button class="quick-action" data-go="offers"><span class="quick-icon">＋</span><span><b>Cadastrar produto</b><small>Adicionar um link de afiliado</small></span><span class="chevron">›</span></button>
+            <button class="quick-action" data-go="approval"><span class="quick-icon yellow-bg">✓</span><span><b>Revisar anúncios</b><small>Aprovar ou rejeitar ofertas</small></span><span class="chevron">›</span></button>
+            <button class="quick-action" data-go="schedule"><span class="quick-icon green-bg">◷</span><span><b>Ver programação</b><small>Organizar publicações futuras</small></span><span class="chevron">›</span></button>
+          </article>
+        </div>
+        <article class="panel recent-panel"><div class="panel-heading"><div><h3>Ofertas recentes</h3><p>Últimos produtos adicionados</p></div><button class="text-btn" data-go="offers">Ver todas →</button></div><div id="recentList" class="empty-state"><span>🛒</span><b>Nenhuma oferta cadastrada</b><small>Adicione seu primeiro produto para começar.</small><button class="primary-btn" id="firstAdd">＋ Cadastrar primeira oferta</button></div></article>
+      </section>
+
+      <section class="page" id="page-offers">
+        <div class="section-intro"><div><h2>Minhas ofertas</h2><p>Cadastre links de afiliado e organize os produtos que deseja divulgar.</p></div><button class="primary-btn" id="addOffer">＋ Nova oferta</button></div>
+        <div class="filter-row"><input id="offerSearch" placeholder="Buscar produto..." aria-label="Buscar produto"><select id="platformFilter"><option value="Todas">Todas as plataformas</option><option>Shopee</option><option>Mercado Livre</option></select><select id="statusFilter"><option value="Todos">Todos os status</option><option value="Pendente">Pendente</option><option value="Aprovada">Aprovada</option><option value="Rejeitada">Rejeitada</option></select></div>
+        <div id="offersList" class="offer-list"></div>
+      </section>
+
+      <section class="page" id="page-approval">
+        <div class="section-intro"><div><h2>Aprovar anúncios</h2><p>Revise os dados e aprove somente ofertas que estejam corretas.</p></div><span class="pill yellow-pill" id="approvalCount">0 aguardando</span></div>
+        <div class="notice">💡 <span>Confira preço, disponibilidade e se o link mantém seu identificador de afiliado antes de aprovar.</span></div>
+        <div id="approvalList" class="offer-list"></div>
+      </section>
+
+      <section class="page" id="page-schedule">
+        <div class="section-intro"><div><h2>Programação</h2><p>Organize horários para as ofertas aprovadas.</p></div><span class="pill orange-pill">Meta de 20 por dia</span></div>
+        <div class="notice">⚠️ <span>Esta agenda é apenas organizacional nesta versão. Ela ainda não envia mensagens ao WhatsApp.</span></div>
+        <article class="panel schedule-panel"><div class="panel-heading"><div><h3>Rotina sugerida</h3><p>Distribuição inicial ao longo do dia</p></div></div><div class="schedule-slots"><div><b>09:00</b><span>Manhã</span><small>5 ofertas</small></div><div><b>12:00</b><span>Meio-dia</span><small>5 ofertas</small></div><div><b>16:00</b><span>Tarde</span><small>5 ofertas</small></div><div><b>19:00</b><span>Noite</span><small>5 ofertas</small></div></div><p class="muted">Os horários e quantidades poderão ser ajustados. Publique apenas em grupos próprios e com regras claras para os participantes.</p></article>
+        <article class="panel"><div class="panel-heading"><div><h3>Ofertas aprovadas</h3><p>Produtos disponíveis para organizar na agenda</p></div></div><div id="scheduledList" class="offer-list compact"></div></article>
+      </section>
+
+      <section class="page" id="page-results">
+        <div class="section-intro"><div><h2>Resultados</h2><p>Acompanhe seus indicadores de divulgação.</p></div></div>
+        <div class="notice">📊 <span>Os indicadores abaixo serão alimentados quando conectarmos as plataformas e fontes de métricas. Esta versão não inventa cliques, vendas ou comissões.</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon orange">↗</div><span>Cliques rastreados</span><strong>—</strong><small>Aguardando integração</small></article>
+          <article class="stat-card"><div class="stat-icon green">▣</div><span>Vendas atribuídas</span><strong>—</strong><small>Aguardando relatórios</small></article>
+          <article class="stat-card"><div class="stat-icon yellow">R$</div><span>Comissões</span><strong>—</strong><small>Aguardando dados oficiais</small></article>
+          <article class="stat-card"><div class="stat-icon blue">◷</div><span>Publicações</span><strong>0</strong><small>Nenhum envio realizado</small></article>
+        </div>
+        <article class="panel"><h3>Como os resultados serão conectados?</h3><p class="muted">Na próxima etapa, vamos estudar as ferramentas e relatórios oficiais de afiliados da Shopee e do Mercado Livre. Assim, os números exibidos poderão ser conferidos nas próprias plataformas.</p></article>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="offerDialog">
+    <form id="offerForm" method="dialog">
+      <div class="dialog-head"><div><span class="eyebrow">CADASTRO MANUAL</span><h2>Adicionar oferta</h2></div><button type="button" class="close-btn" id="closeDialog">×</button></div>
+      <label>Nome do produto<input id="productName" required maxlength="100" placeholder="Ex.: Fone Bluetooth"></label>
+      <label>Plataforma<select id="productPlatform" required><option value="Shopee">Shopee</option><option value="Mercado Livre">Mercado Livre</option></select></label>
+      <label>Seu link de afiliado<input id="productLink" type="url" required placeholder="https://..."></label>
+      <div class="form-grid"><label>Preço (R$)<input id="productPrice" type="number" min="0" step="0.01" placeholder="0,00"></label><label>Comissão estimada (%)<input id="productCommission" type="number" min="0" max="100" step="0.1" placeholder="Ex.: 8"></label></div>
+      <p class="form-hint">Use seu link gerado pelo programa oficial de afiliados. Preço e comissão são opcionais e devem ser conferidos na plataforma.</p>
+      <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancelDialog">Cancelar</button><button type="submit" class="primary-btn">Salvar oferta</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "Central de Ofertas IA",
+  "short_name": "Ofertas IA",
+  "description": "Organize e aprove suas ofertas de afiliado",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffaf5",
+  "theme_color": "#f97316",
+  "icons": [{"src":"/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
