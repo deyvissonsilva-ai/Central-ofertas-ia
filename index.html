@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f97316">
   <meta name="description" content="Central de Ofertas IA - organize, aprove e programe ofertas de afiliados.">
-  <link rel="manifest" href="/manifest.json">
-  <link rel="icon" href="/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="manifest" href="./manifest.json"
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css"
   <title>Central de Ofertas IA</title>
 </head>
 <body>
@@ -20,6 +20,7 @@
       <nav>
         <button class="nav-item active" data-page="dashboard"><span>▦</span> Visão geral</button>
         <button class="nav-item" data-page="offers"><span>✦</span> Minhas ofertas</button>
+     <button class="nav-item" data-page="catalog"><span>▦</span> Catálogo de produtos</button>   
         <button class="nav-item" data-page="approval"><span>✓</span> Aprovar anúncios <b id="pendingNav">0</b></button>
         <button class="nav-item" data-page="schedule"><span>◷</span> Programação</button>
         <button class="nav-item" data-page="results"><span>↗</span> Resultados</button>
@@ -95,6 +96,33 @@
         </div>
         <article class="panel"><h3>Como os resultados serão conectados?</h3><p class="muted">Na próxima etapa, vamos estudar as ferramentas e relatórios oficiais de afiliados da Shopee e do Mercado Livre. Assim, os números exibidos poderão ser conferidos nas próprias plataformas.</p></article>
       </section>
+<section class="page" id="page-catalog">
+  <article class="panel">
+    <h3>Catálogo de produtos</h3>
+    <p class="muted">Importe o catálogo CSV da Shopee.</p>
+
+    <label>Selecionar catálogo CSV</label>
+    <input type="file" id="catalogFile" accept=".csv">
+
+    <p id="catalogCount">Nenhum produto importado.</p>
+
+    <label>Pesquisar produto</label>
+    <input type="search" id="catalogSearch"
+      placeholder="Digite o nome do produto...">
+
+    <div class="form-grid">
+      <label>Preço máximo (R$)
+        <input type="number" id="catalogMaxPrice" min="0" step="0.01">
+      </label>
+
+      <label>Desconto mínimo (%)
+        <input type="number" id="catalogMinDiscount" min="0" max="100">
+      </label>
+    </div>
+
+    <div id="catalogResults"></div>
+  </article>
+</section>
     </main>
   </div>
 
@@ -104,12 +132,13 @@
       <label>Nome do produto<input id="productName" required maxlength="100" placeholder="Ex.: Fone Bluetooth"></label>
       <label>Plataforma<select id="productPlatform" required><option value="Shopee">Shopee</option><option value="Mercado Livre">Mercado Livre</option></select></label>
       <label>Seu link de afiliado<input id="productLink" type="url" required placeholder="https://..."></label>
+     <input id="productImage" type="hidden">
       <div class="form-grid"><label>Preço (R$)<input id="productPrice" type="number" min="0" step="0.01" placeholder="0,00"></label><label>Comissão estimada (%)<input id="productCommission" type="number" min="0" max="100" step="0.1" placeholder="Ex.: 8"></label></div>
       <p class="form-hint">Use seu link gerado pelo programa oficial de afiliados. Preço e comissão são opcionais e devem ser conferidos na plataforma.</p>
       <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancelDialog">Cancelar</button><button type="submit" class="primary-btn">Salvar oferta</button></div>
     </form>
   </dialog>
   <div class="toast" id="toast" role="status"></div>
-  <script src="/app.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>
